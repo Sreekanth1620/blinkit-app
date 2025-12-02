@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Enquero Global Blinkit - Login & Register</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* small inline styles for reset panel (keeps main css clean) */
+    .reset-panel { margin-top:14px; padding:12px; border-radius:10px; border:1px dashed rgba(0,0,0,0.06); background:#fafafa; display:none; }
+    .reset-panel.show { display:block; }
+    .small-link { font-size:.9rem; color:#0f766e; cursor:pointer; text-decoration:underline; background:none; border:0; padding:0; }
+  </style>
+</head>
+<body>
+  <!-- navbar -->
+  <header class="center-navbar">
+    <div class="center-logo">
+      <img src="Designer (1).png" class="brand-logo" alt="Logo">
+      <span class="enquero-text">Enquero</span>
+      <span class="blinkit-text">Blinkit</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <h1>Welcome to <span class="enquero-text">Enquero</span> Blinkit</h1>
+      <p>Login or create your account to enjoy fast grocery delivery and exclusive deals.</p>
+      <img src="Designer (1).png" alt="Hero Image" style="width:100%; border-radius:12px;">
+    </section>
+
+    <aside class="card">
+      <div class="tabs">
+        <button id="loginTab" class="active" type="button">Login</button>
+        <button id="registerTab" type="button">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form id="loginForm" novalidate autocomplete="off">
+        <!-- dummy inputs to absorb autofill -->
+        <input autocomplete="username" type="text" name="fakeuser" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; opacity:0;" />
+        <input autocomplete="new-password" type="password" name="fakepass" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; opacity:0;" />
+
+        <div class="field">
+          <label for="loginIdentifier">Email or Phone</label>
+          <input id="loginIdentifier" name="login-identifier" type="text" placeholder="you@example.com or 9876543210" autocomplete="off" />
+          <p class="error" id="loginIdentifierError"></p>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="login-password" type="password" placeholder="Enter your password" autocomplete="new-password" />
+          <p class="error" id="loginPasswordError"></p>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <button type="submit" class="btn-primary" style="width:65%;">Login</button>
+          <button id="forgotBtn" type="button" class="small-link">Forgot password?</button>
+        </div>
+
+        <div id="resetPanel" class="reset-panel" aria-hidden="true">
+          <div class="field">
+            <label for="resetIdentifier">Email or Phone</label>
+            <input id="resetIdentifier" autocomplete="off" type="text" placeholder="you@example.com or 9876543210" />
+            <p class="error" id="resetIdentifierError"></p>
+          </div>
+          <div class="field">
+            <label for="resetNewPassword">New password</label>
+            <input id="resetNewPassword" autocomplete="new-password" type="password" placeholder="New password (min 6)" />
+            <p class="error" id="resetNewPasswordError"></p>
+          </div>
+          <div class="field">
+            <label for="resetConfirmPassword">Confirm password</label>
+            <input id="resetConfirmPassword" autocomplete="new-password" type="password" placeholder="Retype password" />
+            <p class="error" id="resetConfirmPasswordError"></p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="doResetBtn" type="button" class="btn-primary">Reset</button>
+            <button id="cancelResetBtn" type="button" class="oauth-btn">Cancel</button>
+          </div>
+        </div>
+
+        <div class="or">or</div>
+
+        <div class="oauth">
+          <button type="button" class="oauth-btn">Login with Google</button>
+          <button type="button" class="oauth-btn">Login with Microsoft</button>
+        </div>
+      </form>
+
+      <!-- REGISTER -->
+      <form id="registerForm" class="hidden" novalidate autocomplete="off">
+        <input autocomplete="username" type="text" name="fakeuser2" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; opacity:0;" />
+        <input autocomplete="new-password" type="password" name="fakepass2" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; opacity:0;" />
+
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" name="first-name" type="text" placeholder="First name" autocomplete="given-name" />
+          <p class="error" id="firstNameError"></p>
+        </div>
+
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" name="last-name" type="text" placeholder="Last name" autocomplete="family-name" />
+          <p class="error" id="lastNameError"></p>
+        </div>
+
+        <div class="field">
+          <label for="registerIdentifier">Email or Phone</label>
+          <input id="registerIdentifier" name="register-identifier" type="text" placeholder="you@example.com or 9876543210" autocomplete="off" />
+          <p class="error" id="registerIdentifierError"></p>
+        </div>
+
+        <div class="field">
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" name="register-password" type="password" placeholder="Create a password (min 6 chars)" autocomplete="new-password" />
+          <p class="error" id="registerPasswordError"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" name="confirm-password" type="password" placeholder="Retype password" autocomplete="new-password" />
+          <p class="error" id="confirmPasswordError"></p>
+        </div>
+
+        <button type="submit" class="btn-primary">Create account</button>
+
+        <div class="or">or</div>
+
+        <div class="oauth">
+          <button type="button" class="oauth-btn">Sign up with Google</button>
+          <button type="button" class="oauth-btn">Sign up with Microsoft</button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

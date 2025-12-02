@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome - Enquero Blinkit</title>
+  <style>
+    :root{ --brand-green:#10b981; --blue:#1d4ed8; --yellow:#facc15; }
+    body{ margin:0; font-family:'Segoe UI',Roboto,sans-serif; background:linear-gradient(180deg,var(--yellow) 0%, #fff9c2 60%, #fff 100%); }
+    .nav{ display:flex; align-items:center; gap:18px; padding:12px 20px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.06); position:sticky; top:0; }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:800; color:var(--blue); }
+    .brand img{ height:42px; }
+    .search{ flex:1; display:flex; justify-content:center; }
+    .search input{ width:60%; max-width:520px; padding:8px 12px; border-radius:10px; border:1px solid #e5e7eb; outline:none; }
+    .actions{ display:flex; gap:12px; align-items:center; margin-left:8px; }
+    .cart-btn{ display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:10px; border:none; background:var(--brand-green); color:#fff; font-weight:700; cursor:pointer; }
+    .cart-btn svg{ width:18px; height:18px; fill:currentColor; }
+    .space-right{ width:18px; } /* small space after cart */
+    .box{ max-width:960px; margin:40px auto; background:#fff; padding:28px; border-radius:12px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.08); }
+    h1{ color:var(--blue); margin:0 0 6px; font-size:1.6rem; }
+    p{ margin:0 0 12px; color:#374151; }
+    button.logout{ padding:10px 18px; border-radius:10px; border:none; background:var(--brand-green); color:#fff; font-weight:700; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <img src="Designer (1).png" alt="logo">
+      <div><span style="color:var(--blue);">Enquero</span> <span style="color:var(--yellow);">Blinkit</span></div>
+    </div>
+
+    <div class="search">
+      <input type="search" id="siteSearch" placeholder="Search products, brands..." autocomplete="off" />
+    </div>
+
+    <div class="actions">
+      <button class="cart-btn" id="cartBtn" title="Cart">
+        <!-- simple cart svg -->
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2l-1 2h2l2.6 7.59-1.35 2.45A2 2 0 0 0 8.05 18h9.9l.95-5H9.12"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+        Cart
+      </button>
+      <div class="space-right"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="box">
+      <h1>Welcome to</h1>
+      <h1 style="color:var(--brand-green); margin-top:2px;">Enquero Blinkit</h1>
+      <p>You're logged in. Click below to logout.</p>
+      <button class="logout" id="logoutBtn">Logout</button>
+    </div>
+  </main>
+
+  <script>
+    // Logout: remove last-user and go back to index
+    document.getElementById('logoutBtn').onclick = () => {
+      try { localStorage.removeItem('blinkit_last_user'); } catch(e){}
+      window.location.href = 'index.html';
+    };
+
+    // cart click: example small action (no full cart implementation)
+    document.getElementById('cartBtn').addEventListener('click', ()=> {
+      alert('Cart is empty (demo).');
+    });
+  </script>
+</body>
+</html>
